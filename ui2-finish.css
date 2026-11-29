@@ -1,0 +1,276 @@
+/* KING_UIFIN (Nov 22): finishing pass for the new look on every page. Quiet controls, light hairline cells, no leftover
+   purple/mint, Settings nav without boxes, and one motion system (KING_MOTION) for everything that appears or responds. */
+/* ---- controls: quiet by default ---- */
+body.ui2-iv :is(button,.btn):not(.primary):not(.buy):not(.sell):not(#pbuy):not(#psell):not(.vtab):not(.ri):not(.tf):not(.tool):not(.jcd):not(.jcw):not(.dc):not([class*="kp-"]){background:transparent;border-color:var(--edge)}
+body.ui2-iv :is(button,.btn):not(.primary):not(.buy):not(.sell):not(#pbuy):not(#psell):not(.vtab):hover{background:var(--hov)}
+body.ui2-iv :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea,.ddb){background:var(--panel)!important;border:1px solid var(--edge)!important;color:var(--txt)}
+body.ui2-iv :is(input,select,textarea,.ddb):hover{border-color:color-mix(in srgb,var(--txt) 28%,transparent)!important}
+body.ui2-iv input[type=checkbox],body.ui2-iv input[type=radio]{accent-color:var(--ink)}
+body.ui2-iv input[type=range]{accent-color:var(--ink)}
+body.ui2-iv .ddm{background:var(--panel)!important;border:1px solid var(--edge)!important;box-shadow:0 14px 36px rgba(0,0,0,.14)!important}
+body.ui2-iv .ddm>*:hover,body.ui2-iv .ddm .on{background:var(--hov)!important;color:var(--txt)!important}
+/* ---- journal + calendar cells: hairlines, no grey slabs ---- */
+body.ui2-iv :is(.jcd,.jcw){background:transparent!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important;color:var(--txt)}
+body.ui2-iv .jcd:hover{border-color:var(--edge)!important;background:var(--hov)!important}
+body.ui2-iv .jcd.up,body.ui2-iv .jcw.up{background:color-mix(in srgb,var(--up) 8%,transparent)!important;border-color:color-mix(in srgb,var(--up) 26%,transparent)!important}
+body.ui2-iv .jcd.dn,body.ui2-iv .jcw.dn{background:color-mix(in srgb,var(--dn) 8%,transparent)!important;border-color:color-mix(in srgb,var(--dn) 26%,transparent)!important}
+body.ui2-iv .jcd.up b,body.ui2-iv .jcw.up b{color:var(--up)!important}body.ui2-iv .jcd.dn b,body.ui2-iv .jcw.dn b{color:var(--dn)!important}
+body.ui2-iv .jcd.out{opacity:.4}
+body.ui2-iv .jcd.on{outline:1.5px solid var(--ink)!important;outline-offset:1px}
+body.ui2-iv .jbar>*:first-child,body.ui2-iv .jbars>*>div:first-child{border-radius:4px}
+body.ui2-iv .jbook{background:transparent!important;border:1px solid var(--edge)!important;color:var(--mut)}
+body.ui2-iv .jbook.on{background:var(--sel)!important;border-color:color-mix(in srgb,var(--txt) 30%,transparent)!important;color:var(--txt)!important}
+body.ui2-iv .jacc{background:var(--panel)!important;border:1px solid var(--edge)!important}
+body.ui2-iv .jacc.on{border-color:var(--ink)!important;background:var(--sel)!important}
+body.ui2-iv :is(.bt,.tbl) td{border-color:var(--line)!important}
+body.ui2-iv :is(.bt,.tbl) tr:hover td{background:var(--hov)}
+/* ---- settings: no boxed nav, no purple ---- */
+body.ui2-iv .s2side{background:transparent!important;border:0!important;padding:6px 0!important}
+body.ui2-iv .s2side button{background:transparent!important;border:0!important;border-radius:8px!important;padding:8px 10px!important;color:var(--mut)!important}
+body.ui2-iv .s2side button:hover{background:var(--hov)!important;color:var(--txt)!important}
+body.ui2-iv .s2side button.on{background:var(--sel)!important;color:var(--txt)!important;font-weight:600}
+body.ui2-iv .s2side .s2i{filter:saturate(.55)}
+/* ---- notes / notices: no orange or yellow slabs ---- */
+body.ui2-iv :is(.note,.warnbox,.hint,.notice,.callout){background:var(--panel)!important;border:1px solid var(--edge)!important;border-left:2px solid var(--ink)!important;color:var(--txt)!important}
+body.ui2-iv .demo{background:var(--panel)!important;color:var(--mut)!important;border:1px solid var(--edge)!important}
+/* ---- toolbar + favorites + skips ---- */
+body.ui2-iv .tbar{background:var(--bg)!important;border-bottom:1px solid var(--line)!important;gap:6px}
+body.ui2-iv .tbar .tf{background:transparent!important;border:0!important;color:var(--mut)!important;border-radius:7px!important}
+body.ui2-iv .tbar .tf:hover{color:var(--txt)!important;background:var(--hov)!important}
+body.ui2-iv .tbar .tf.on{color:var(--txt)!important;background:var(--sel)!important;box-shadow:none!important;font-weight:600}
+body.ui2-iv .tbar :is(.ib,.tool,button){border-color:transparent}
+body.ui2-iv .tbar :is(.ib,.tool,button):hover{border-color:var(--edge)}
+body.ui2-iv .tbar .vsep,body.ui2-iv .tbar .sep{background:var(--line)!important}
+body.ui2-iv #favbar.docked{background:transparent!important;border:0!important;box-shadow:none!important}
+body.ui2-iv #favbar .tool{border:1px solid var(--line)!important;background:transparent!important}
+body.ui2-iv #favbar .tool:hover{background:var(--hov)!important;border-color:var(--edge)!important}
+body.ui2-iv #favbar .tool.on{background:var(--sel)!important;border-color:var(--ink)!important}
+body.ui2-iv .skips{background:transparent!important;gap:4px;padding:0!important;border:0!important}
+body.ui2-iv .skips button{border:1px solid color-mix(in srgb,var(--blue) 40%,transparent)!important;border-radius:999px!important;padding:5px 12px!important;font-weight:600;font-size:12.5px}
+body.ui2-iv .tools:not(.float){background:var(--bg)!important;border-right:1px solid var(--line)!important;box-shadow:none!important}
+body.ui2-iv .tools .tool{background:transparent!important;border:0!important;color:var(--mut)!important}
+body.ui2-iv .tools .tool:hover{background:var(--hov)!important;color:var(--txt)!important}
+body.ui2-iv .tools .tool.on{background:var(--sel)!important;color:var(--txt)!important}
+body.ui2-iv .dock,body.ui2-iv .btabs{background:var(--bg)!important;border-top:1px solid var(--line)!important}
+body.ui2-iv .btab{border:0!important;background:transparent!important;color:var(--mut)!important}
+body.ui2-iv .btab.on{color:var(--txt)!important;box-shadow:inset 0 -1.5px 0 var(--ink)!important;border-radius:0!important}
+
+/* ================= KING_MOTION: one clean motion system ================= */
+body.ui2-iv{--m-fast:.14s;--m-med:.3s;--m-slow:.5s;--m-ease:cubic-bezier(.2,.8,.2,1);--m-out:cubic-bezier(.95,.05,.795,.035);--inexpo:cubic-bezier(.95,.05,.795,.035)}   /* KING_INEXPO (Nov 22, King): anime.js inExpo is the house easing for movement */
+body.ui2-iv :is(button,.tool,.tf,.vtab,.jcd,.card,a,input,select,.ddb){transition:background-color var(--m-fast) var(--m-ease),border-color var(--m-fast) var(--m-ease),color var(--m-fast) var(--m-ease),box-shadow var(--m-med) var(--m-ease),transform var(--m-fast) var(--m-ease),opacity var(--m-fast) var(--m-ease)}
+body.ui2-iv :is(button,.tool,.tf,.jcd):active{transform:scale(.97)}
+/* page enter: content rises in, cards stagger */
+body.ui2-iv .view.enter{animation:kmIn var(--m-slow) var(--m-out) backwards}
+body.ui2-iv .view.enter:not(#v-stats):not(#v-tj) :is(.card,.stats>div,#st-kpi>div,.jcal,.jw,.s2sec:not(.hidden)>*){animation:kmUp var(--m-slow) var(--m-out) backwards}
+body.ui2-iv .view.enter :is(.card,.stats>div,#st-kpi>div,.jw):nth-child(2){animation-delay:30ms}
+body.ui2-iv .view.enter :is(.card,.stats>div,#st-kpi>div,.jw):nth-child(3){animation-delay:60ms}
+body.ui2-iv .view.enter :is(.card,.stats>div,#st-kpi>div,.jw):nth-child(4){animation-delay:90ms}
+body.ui2-iv .view.enter :is(.card,.stats>div,#st-kpi>div,.jw):nth-child(5){animation-delay:120ms}
+body.ui2-iv .view.enter :is(.card,.stats>div,#st-kpi>div,.jw):nth-child(n+6){animation-delay:150ms}
+@keyframes kmIn{from{opacity:0}to{opacity:1}}
+@keyframes kmUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* nav underline slides between tabs */
+body.ui2-iv .rail .vtab.on:after{animation:kmLine var(--m-med) var(--m-out) backwards;transform-origin:50% 50%}
+@keyframes kmLine{from{transform:scaleX(.2);opacity:0}to{transform:none;opacity:1}}
+/* menus, dropdowns, popovers: grow from where they open */
+body.ui2-iv :is(.menu,.ddm){animation:kmPop var(--m-med) var(--m-out) backwards;transform-origin:top center}
+@keyframes kmPop{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+/* dialogs: backdrop fades, sheet lifts */
+body.ui2-iv .dlgwrap:not(.hidden){animation:kmIn var(--m-med) var(--m-ease) backwards}
+body.ui2-iv .dlgwrap:not(.hidden) .dlg{animation:kmSheet var(--m-slow) var(--m-out) backwards}
+@keyframes kmSheet{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+/* toast slides up */
+body.ui2-iv #toast:not(.hidden){animation:kmToast var(--m-slow) var(--m-out) backwards!important}
+@keyframes kmToast{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+/* order pad + floating panels settle in */
+body.ui2-iv :is(.pad,.media,.favbar:not(.docked)){animation:kmUp var(--m-slow) var(--m-out) backwards}
+/* segmented controls + tabs: selected pill eases */
+body.ui2-iv :is(.seg button,#ftabs button,.jbook,.s2side button){transition:background-color var(--m-med) var(--m-ease),color var(--m-med) var(--m-ease),box-shadow var(--m-med) var(--m-ease)}
+/* a value that just changed flashes softly (header numbers already count) */
+body.ui2-iv .kmflash{animation:kmFlash .6s var(--m-ease)}
+@keyframes kmFlash{0%{background:var(--sel)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){body.ui2-iv *{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+body.ui2-iv .jbar{border:0!important;background:transparent!important}
+body.ui2-iv .jbar span.u{background:var(--up)!important}body.ui2-iv .jbar span.d{background:var(--dn)!important}
+body.ui2-iv .back{background:var(--panel)!important;border:1px solid var(--edge)!important;border-left:2px solid var(--ink)!important}
+/* toolbar v2: icons sit flat, a hairline only on hover; groups split by thin dividers */
+body.ui2-iv .tbar :is(button,.ib,.tool),body.ui2-iv #favbar .tool,body.ui2-iv .ranges button,body.ui2-iv .bottombar button{border:1px solid transparent!important;background:transparent!important;box-shadow:none!important}
+body.ui2-iv .tbar :is(button,.ib,.tool):hover,body.ui2-iv #favbar .tool:hover,body.ui2-iv .ranges button:hover{border-color:var(--edge)!important;background:var(--hov)!important}
+body.ui2-iv .tbar :is(button,.ib,.tool).on,body.ui2-iv #favbar .tool.on,body.ui2-iv .ranges button.on{background:var(--sel)!important;color:var(--txt)!important}
+body.ui2-iv .tbar .ddb{border-color:transparent!important;background:transparent!important}
+body.ui2-iv .tbar .ddb:hover{border-color:var(--edge)!important}
+/* Settings: the side nav lines up with the first card on every page and never jumps (King, Nov 22) */
+@media (min-width:901px), (pointer:fine) { body.ui2-iv .s2side{position:sticky!important;top:14px!important;align-self:start!important;margin-top:42px!important} }
+/* KING_NAVLINE: one sliding underline for the top nav */
+body.ui2-iv .rail .vtab.on:after{display:none!important}
+#navline{display:none}
+@media (min-width:901px), (pointer:fine) { body.ui2-iv #navline{display:block;position:absolute;left:0;bottom:-1px;height:2px;border-radius:2px;background:var(--ink);pointer-events:none;transition:transform .5s cubic-bezier(.95,.05,.795,.035),width .5s cubic-bezier(.95,.05,.795,.035),opacity .2s;opacity:0}
+  body.ui2-iv .rail{position:relative} }
+body.ui2.skin-sweden #navline{background:#fecc02!important;height:3px}
+body.ui2.skin-rave #navline{background:linear-gradient(90deg,#20f0ff,#ff3ea5)!important;box-shadow:0 0 10px rgba(32,240,255,.6)}
+body.ui2.skin-legacy #navline{background:#6fd3e6!important;box-shadow:0 0 8px rgba(111,211,230,.8)}
+body.ui2.waifu #navline{background:#ff9ec4!important;height:3px}
+/* KING_STAGELOAD: empty widgets -> titles -> data */
+body.ui2 .kpre :is(#st-kpi > div, .card, .jw, .jkpi > div, .jsts > div){opacity:0!important}
+body.ui2 .ksk{position:relative}
+body.ui2 .ksk > *{opacity:0!important;transition:none!important}
+body.ui2 .kst1 .ksk > .ksk-t, body.ui2 .kst1 .ksk > header{opacity:1!important;transition:opacity .3s ease!important}
+body.ui2 .kst1 .ksk > header > *:not(.ksk-t){opacity:0!important}
+body.ui2 .ksk:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--ink,#888) 6%,transparent) 50%,transparent 70%);background-size:220% 100%;animation:kShim 1.1s linear infinite}
+@keyframes kShim{from{background-position:120% 0}to{background-position:-120% 0}}
+body.ui2 .kshow > *{animation:kmUp .45s cubic-bezier(.95,.05,.795,.035) backwards}
+body.ui2 .kshow > .ksk-t, body.ui2 .kshow > header{animation:none}
+@media (prefers-reduced-motion: reduce){ body.ui2 .ksk > *{opacity:1!important} body.ui2 .ksk:after{display:none} }
+/* KING_SPOT (Nov 22): Aceternity-style spotlight: a soft light follows the pointer across cards and widgets */
+body.ui2 :is(.card,.jw,#st-kpi>div,.setc,.acard){position:relative}
+body.ui2 :is(.card,.jw,#st-kpi>div,.setc,.acard):before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--ink,#888) 7%,transparent),transparent 70%);z-index:0}
+body.ui2 :is(.card,.jw,#st-kpi>div,.setc,.acard):hover:before{opacity:1}
+@media (hover:none),(prefers-reduced-motion:reduce){ body.ui2 :is(.card,.jw,#st-kpi>div,.setc,.acard):before{display:none} }
+/* KING_DIAL: horizontal drag dials instead of sliders */
+input[type=range].kdhid{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;margin:0!important}
+.kdial{position:relative;display:flex;align-items:center;flex:1;min-width:120px;height:30px;border-radius:10px;background:var(--chip,rgba(127,127,127,.08));box-shadow:inset 0 0 0 1px var(--line,rgba(127,127,127,.2));cursor:ew-resize;touch-action:none;user-select:none;outline:none;overflow:hidden;margin:4px 0}
+.kdial:focus-visible{box-shadow:inset 0 0 0 1px var(--ink,#888),0 0 0 3px color-mix(in srgb,var(--ink,#888) 18%,transparent)}
+.kdial .kdr{position:absolute;inset:0 52px 0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);
+  background-image:linear-gradient(90deg,var(--mut,#888) 1px,transparent 1px),linear-gradient(90deg,var(--txt,#ccc) 1.5px,transparent 1.5px);
+  background-size:var(--px,6px) 9px,var(--maj,60px) 15px;background-repeat:repeat-x;background-position-y:center,center;opacity:.55;transition:background-position-x .12s cubic-bezier(.22,1,.36,1)}
+.kdial.drag .kdr{transition:none;opacity:.8}
+.kdial .kdn{position:absolute;left:calc((100% - 52px) / 2);top:5px;bottom:5px;width:2px;margin-left:-1px;border-radius:2px;background:var(--ink,#e5e5e5);box-shadow:0 0 6px color-mix(in srgb,var(--ink,#888) 45%,transparent)}
+.kdial .kdv{position:absolute;right:0;top:0;bottom:0;width:52px;display:flex;align-items:center;justify-content:center;font:600 12px/1 var(--serif,inherit);font-variant-numeric:tabular-nums;color:var(--txt);border-left:1px solid var(--line,rgba(127,127,127,.2))}
+.kdial.atmin .kdn,.kdial.atmax .kdn{background:var(--blue,#2f6fdb)}
+.spvol .kdial{min-width:110px;height:26px}
+label > .kdial{width:100%}
+html[data-kv] #v-trade{visibility:hidden}
+/* KING_INTROLOGO: intro uses the theme's colors from frame one + the new mark */
+body.ui2 #kintro{background:var(--bg)!important;color:var(--txt)!important}
+body.ui2 #kintro .ktip{color:var(--mut)!important}
+body.ui2 #kintro .wlock2{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;display:flex;align-items:center;gap:22px;opacity:0}   /* KING_INTROLOGO: dead center */
+body.ui2 #kintro.drop .wlock2{animation:wlk 1.4s cubic-bezier(.16,1,.3,1) forwards}
+body.ui2 #kintro .wlock2 .kmark{width:84px;height:84px;font-size:52px;border-radius:20px;display:grid;place-items:center;background:var(--ink);color:var(--inktxt);font-family:var(--mark,"Bodoni Moda",serif);font-weight:600}
+body.ui2 #kintro .wlock2 .kword{font-family:var(--mark,"Bodoni Moda",serif);font-size:64px;letter-spacing:.34em;color:var(--ink);font-weight:500}
+/* KING_CHARTWIN: frosted glass window over each chart while it opens */
+.kwin{position:fixed;z-index:30;pointer-events:none;background:color-mix(in srgb,var(--panel,#fff) 16%,transparent);-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--txt,#000) 10%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+/* KING_PRIMARY: important buttons stand out in every theme (filled, high contrast, a touch heavier) */
+body.ui2 :is(button.primary,.btn.primary){font-weight:650!important;box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 16px -8px color-mix(in srgb,var(--ink,#000) 70%,transparent)}
+/* KING_RESIZE (Nov 22): smaller windows stay tidy. Bars never wrap (they scroll sideways), charts stack when there's no room side by side. */
+@media (max-width:1100px){ body.ui2 header.top,body.ui2 .tbar{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none} body.ui2 header.top::-webkit-scrollbar,body.ui2 .tbar::-webkit-scrollbar{display:none}
+  body.ui2 header.top > *,body.ui2 .tbar > *{flex:none} }
+@media (max-width:900px) and (pointer:coarse) { body.ui2 header.top{gap:8px!important;padding:6px 10px!important;min-height:0!important} body.ui2 header.top .kv label{font-size:9px} body.ui2 #fxtop,body.ui2 .tsearch,body.ui2 #ui2search{display:none!important} }
+body.ui2 #acctpill img.logo{display:none}
+body.ui2 #acctpill:before{content:"K";display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--ink);color:var(--inktxt);font:600 12px/1 var(--mark,"Bodoni Moda",serif);margin-right:6px;flex:none}
+/* KING_MORPH: page changes grow out of the tab you clicked */
+::view-transition-group(root){animation-duration:.55s}
+::view-transition-old(root){animation:kvtOld .55s cubic-bezier(.95,.05,.795,.035) both}
+::view-transition-new(root){animation:kvtNew .55s cubic-bezier(.95,.05,.795,.035) both}
+@keyframes kvtNew{from{clip-path:circle(0px at var(--mx0,50%) var(--my0,60px))}to{clip-path:circle(160vmax at var(--mx0,50%) var(--my0,60px))}}
+@keyframes kvtOld{from{transform:none;opacity:1}to{transform:scale(.985);opacity:.7}}
+/* KING_ROLL: odometer digits */
+body.ui2 .rd{position:relative;display:inline-block;overflow:hidden;vertical-align:top;height:1.2em;line-height:1.2em}
+body.ui2 .rd > i{visibility:hidden;font-style:normal}
+body.ui2 .rd::after{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";white-space:pre;position:absolute;left:0;right:0;top:0;text-align:center;line-height:1.2em;transform:translateY(calc(var(--d) * -1.2em));transition:transform .42s cubic-bezier(.95,.05,.795,.035)}
+body.ui2 .rx{display:inline-block;line-height:1.2em;vertical-align:top}
+/* KING_PRELOAD: short loading card while the charts get their data */
+#kload{position:fixed;inset:0;z-index:205;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--bg);transition:opacity .35s ease}
+#kload.out{opacity:0}
+#kload .kmark{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--ink);color:var(--inktxt);font:600 34px/1 var(--mark,"Bodoni Moda",serif);animation:kldP 1.2s ease-in-out infinite}
+#kload i{width:140px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}#kload b{display:block;width:40%;height:100%;background:var(--ink);animation:kldB 1s cubic-bezier(.95,.05,.795,.035) infinite}
+@keyframes kldP{50%{transform:scale(.94);opacity:.8}}@keyframes kldB{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+/* KING_NOFLASH: on refresh the pieces stay hidden until the build animation takes them (no flash of the finished screen first) */
+html.kprebuild :is(.rail,header.top,.tbar,.tools,#favbar,.bottom,#pad,#charts){opacity:0!important}
+/* KING_STATDETAIL */
+#v-stats #st-kpi > div,#v-stats > .card,#v-stats .grid3 > .card{cursor:pointer}
+#v-stats #st-kpi > div:hover,#v-stats > .card:hover,#v-stats .grid3 > .card:hover{box-shadow:0 0 0 1px var(--edge),0 8px 24px -12px rgba(0,0,0,.25)}
+#stdet{display:none}
+#v-stats.sdopen > :not(#stdet){display:none!important}
+#v-stats.sdopen #stdet{display:flex;flex-direction:column;gap:14px;padding:4px 2px 30px}
+#stdet .sdh{display:flex;align-items:center;gap:16px}#stdet .sdh h3{margin:0;font:500 26px/1.1 var(--serif,serif)}#stdet .sdbig{margin-left:auto;font:500 40px/1 var(--serif,serif);font-variant-numeric:tabular-nums}
+#stdet .sdbig .kpis{display:none}
+#stdet .sdk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#stdet .sdk > div{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#stdet .sdk span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}#stdet .sdk b{font:500 24px/1.2 var(--serif,serif);font-variant-numeric:tabular-nums}
+#stdet h5{margin:0 0 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+#stdet .sdbars{width:100%;height:180px;display:block}#stdet .sdz{stroke:var(--line);stroke-width:1}
+#stdet .sdu{fill:var(--up)}#stdet .sdd{fill:var(--dn)}
+#stdet .sdbars rect{transform-box:fill-box;transform-origin:50% 100%;animation:sdGrow .5s cubic-bezier(.95,.05,.795,.035) backwards;animation-delay:calc(var(--i) * 12ms)}
+#stdet .sdbars rect.sdd{transform-origin:50% 0}
+@keyframes sdGrow{from{transform:scaleY(0);opacity:0}}
+#stdet .sdgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#stdet .sdg{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#stdet .sdtr tr[data-i]{cursor:pointer}#stdet .sdtr tr[data-i]:hover td{background:var(--hov)}
+@media (max-width:1000px){ #stdet .sdgrid,#stdet .sdk{grid-template-columns:repeat(2,minmax(0,1fr))} }
+::view-transition-group(kstat){animation-duration:.5s;animation-timing-function:cubic-bezier(.95,.05,.795,.035)}
+/* KING_DRAWON: Stats charts draw in left to right as their data arrives */
+/* KING_RATE2: rate-that-trade with colored buttons */
+#review .rvl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+#review .rvrow{display:flex;flex-wrap:wrap;gap:6px}
+#review .rvrow button{flex:1;min-width:0;padding:7px 8px;border-radius:9px;border:1px solid var(--edge);background:var(--panel2,var(--panel));color:var(--txt);font-weight:600;font-size:12.5px;cursor:pointer;transition:transform .12s,background .15s,color .15s,border-color .15s}
+#review .rvrow button:active{transform:scale(.96)}
+#review .rvyn .rvy.on{background:var(--up)!important;border-color:var(--up)!important;color:#fff!important}
+#review .rvyn .rvn.on{background:var(--dn)!important;border-color:var(--dn)!important;color:#fff!important}
+#review .rvyn .rvy{color:var(--up)}#review .rvyn .rvn{color:var(--dn)}
+#review .rvgr button.on{color:#fff!important;border-color:transparent!important;background:color-mix(in srgb,var(--up) calc(100% - var(--gi) * 20%),var(--dn))!important}
+#review .rvmk button.on{background:var(--dn)!important;border-color:var(--dn)!important;color:#fff!important}
+#review .rvcf button.on{background:var(--blue,#2f6fdb)!important;border-color:var(--blue,#2f6fdb)!important;color:#fff!important}
+#review #rv-note{width:100%;margin-top:10px;border-radius:9px;resize:vertical;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--edge);background:var(--panel2,var(--panel));color:var(--txt);box-sizing:border-box}
+#review .rvend{margin-top:10px}#review .rvend button{flex:none}#review .rvend #rv-save{margin-left:auto;padding:7px 20px}
+@media (min-width:901px), (pointer:fine) { body.ui2 .review{right:84px!important;bottom:56px!important;width:340px!important} }   /* KING_RATE2: sits left of the price scale so it never covers prices */
+
+body.ui2 header.top :is(button,.status,.pill,label){white-space:nowrap}
+/* KING_MINSIZE (Nov 22, King): on a computer the app never squeezes into the phone layout. Below 1100 x 640 the window just scrolls. */
+@media (pointer:fine){ html,body{min-width:1100px;min-height:640px} }
+/* KING_GRADEODO */
+#review .rvgrade{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+#review .rvgrade .rvl{margin:0}#review .rvgrade .rvl .muted{text-transform:none;letter-spacing:0;margin-left:4px}
+#review .rvodo{position:relative;width:76px;height:44px;border-radius:12px;overflow:hidden;cursor:ns-resize;touch-action:none;user-select:none;background:var(--panel2,var(--panel));box-shadow:inset 0 0 0 1px var(--edge),inset 0 10px 12px -10px rgba(0,0,0,.25),inset 0 -10px 12px -10px rgba(0,0,0,.25);outline:none}
+#review .rvodo:focus-visible{box-shadow:inset 0 0 0 1px var(--ink),0 0 0 3px color-mix(in srgb,var(--ink) 18%,transparent)}
+#review .rvstrip{transition:transform .28s cubic-bezier(.95,.05,.795,.035)}#review .rvodo.drag .rvstrip{transition:transform .08s linear}
+#review .rvstrip span{display:flex;height:44px;align-items:center;justify-content:center;font:600 22px/1 var(--serif,serif);color:var(--mut);opacity:.35}
+#review .rvstrip span.on{opacity:1;color:var(--gc,var(--txt))}
+#review .rvodo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--panel2,var(--panel)),transparent 30%,transparent 70%,var(--panel2,var(--panel)))}
+/* text fit: buttons wrap words inside, never overflow */
+#review .rvrow button{white-space:normal;line-height:1.15;word-break:normal;overflow-wrap:anywhere;min-height:34px}
+#review .rvmk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+/* KING_CANDLEHELP */
+#chelp{position:fixed;left:0;top:0;z-index:33;display:flex;align-items:flex-start;gap:6px;transition:transform .18s ease-out}
+#chelp .chb{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;padding:0;background:var(--panel);color:var(--txt);border:1px solid var(--edge);box-shadow:0 4px 12px -4px rgba(0,0,0,.3);cursor:pointer}
+#chelp .chb svg{width:14px;height:14px;transition:transform .3s cubic-bezier(.95,.05,.795,.035)}
+#chelp .chm{display:flex;flex-direction:column;gap:4px;padding:8px;min-width:190px;border-radius:12px;background:var(--panel);border:1px solid var(--edge);box-shadow:0 14px 34px -12px rgba(0,0,0,.4);
+  opacity:0;transform:scale(.4);transform-origin:0 0;pointer-events:none;transition:opacity .2s,transform .26s cubic-bezier(.95,.05,.795,.035)}
+#chelp.flip{flex-direction:row-reverse}#chelp.flip .chm{transform-origin:100% 0}
+#chelp:hover .chm,#chelp:focus-within .chm{opacity:1;transform:none;pointer-events:auto}#chelp:hover .chb svg{transform:rotate(45deg)}
+#chelp .chm > button,#chelp .chpos button{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;border:0;background:transparent;color:var(--txt);font-size:12.5px;cursor:pointer;text-align:left;white-space:nowrap}
+#chelp .chm > button:hover,#chelp .chpos button:hover{background:var(--hov)}
+#chelp .chm svg{width:15px;height:15px;flex:none}
+#chelp .chsp{display:flex;gap:3px;padding:2px 0}#chelp .chsp button{flex:1;padding:4px 0;border-radius:6px;border:1px solid var(--edge);background:transparent;color:var(--mut);font-size:11px;cursor:pointer}
+#chelp .chsp button.on{background:var(--ink);color:var(--inktxt);border-color:var(--ink)}
+#chelp .chpos{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#chelp .chpos i{display:flex;flex-direction:column;width:16px;height:18px;border-radius:3px;overflow:hidden;flex:none}#chelp .chpos i b{flex:1}
+#chelp .cpl b:first-child,#chelp .cps b:last-child{background:var(--up);opacity:.75}#chelp .cpl b:last-child,#chelp .cps b:first-child{background:var(--dn);opacity:.65}
+#chelp{pointer-events:none}#chelp .chb{pointer-events:auto}
+#chelp .chm{position:relative}#chelp .chm::before{content:"";position:absolute;left:-10px;right:-10px;top:0;height:30px;z-index:-1}
+#chelp{display:block;width:24px;height:24px}
+#chelp .chm{position:absolute;left:30px;top:0}
+#chelp.flip .chm{left:auto;right:30px}
+/* KING_BRTAG */
+.brtag{position:absolute;z-index:6;display:flex;align-items:stretch;height:28px;border-radius:9px;overflow:hidden;pointer-events:none;font:700 12.5px/1 var(--body,Geist,sans-serif);font-variant-numeric:tabular-nums;box-shadow:0 4px 12px -6px rgba(0,0,0,.45);--c:var(--dn)}
+.brtag.tp{--c:var(--up)}.brtag.hidden{display:none}
+.brtag > *{display:flex;align-items:center;padding:0 10px;font-style:normal}
+.brtag b{background:var(--c);color:#fff;letter-spacing:.06em}
+.brtag i{background:var(--panel,#111);color:var(--txt,#eee);box-shadow:inset 0 2px 0 var(--c),inset 0 -2px 0 var(--c);font-family:var(--serif,inherit);font-size:13.5px;font-weight:600}
+.brtag em{background:var(--c);color:#fff}
+/* KING_ASK */
+.askwrap{z-index:400}.askbox{width:min(420px,92vw)}.askbox h3{margin:0 0 10px;font-size:15px}
+.askbox .askin{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:9px;border:1px solid var(--edge);background:var(--panel2,var(--panel));color:var(--txt);font:inherit}
+
+/* KING_CARREVEAL: the drift-car logo reveal (reveal.js). The clip sits over the page's own background; the logo is the K mark + wordmark in the theme's ink. */
+.rv-stage{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.rv-stage .rv-lines{display:none}
+.rv-stage .rv-gl{position:absolute;left:0;width:100%;z-index:2;transition:opacity .25s}
+.rv-stage .rv-logo{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.34em;z-index:1;opacity:0;white-space:nowrap;font-size:clamp(24px,4.6vw,64px)}
+.rv-stage .rv-logo .kmark{display:grid;place-items:center;width:1.615em;height:1.615em;border-radius:.385em;background:var(--ink,#ecebf3);color:var(--inktxt,#131217);font:600 .8125em/1 var(--mark,"Bodoni Moda",serif);padding:0;filter:none;box-sizing:border-box}
+.rv-stage .rv-logo .kword{display:block;font:500 1em var(--mark,"Bodoni Moda",serif);letter-spacing:.34em;margin-right:-.34em;color:var(--ink,#ecebf3)}
+.rv-stage .rv-logo.rv-land{animation:rvpop .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rvpop{from{transform:translate(-50%,-50%) scale(1.1)}to{transform:translate(-50%,-50%) scale(1)}}
+.rv-stage.rvc .rv-logo{font-size:clamp(18px,7cqw,30px);top:50%}
+.kbrand.rvcard{display:block;position:relative;aspect-ratio:16/9;width:100%;container-type:inline-size;margin-bottom:2px}
+.kbrand.rvcard .klock,.kbrand.rvcard>.kmark{display:none}
+#rvtest{position:fixed;inset:0;z-index:99999;background:var(--bg,#0f0f13);cursor:pointer}
+@media(prefers-reduced-motion:reduce){.rv-stage .rv-gl{display:none}.rv-stage .rv-logo{opacity:1!important;animation:none!important}}

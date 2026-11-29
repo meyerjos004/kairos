@@ -1,0 +1,136 @@
+/* KING_FIX1124 (King, Nov 24 evening): chart fixes. Loaded last. */
+/* KING_POSLOOK: entry, target and stop tags share one design in the position box's colors */
+.brtag,.postag{flex-direction:row!important;flex-wrap:nowrap!important;width:auto!important;position:absolute;z-index:7;display:flex;align-items:stretch;height:28px;border-radius:9px;overflow:hidden;font:700 12.5px/1 var(--body,Geist,sans-serif);font-variant-numeric:tabular-nums;box-shadow:0 6px 16px -8px rgba(0,0,0,.45);gap:0!important}
+.brtag{pointer-events:auto!important;cursor:ns-resize;touch-action:none}
+.brtag>*,.postag>*{display:flex!important;align-items:center;justify-content:center;height:28px!important;padding:0 10px!important;margin:0!important;border:0!important;border-radius:0!important;font-style:normal;font:inherit}
+.brtag b,.postag .ptq{background:var(--c)!important;color:var(--ct,#fff)!important;letter-spacing:.05em}
+.brtag i,.postag .ptpx{background:var(--panel,#fff)!important;color:var(--txt,#111)!important;box-shadow:inset 0 2px 0 var(--c),inset 0 -2px 0 var(--c);font-family:var(--serif,inherit);font-size:13.5px;font-weight:600}
+.brtag em,.postag .ptp{background:var(--c)!important;color:var(--ct,#fff)!important;min-width:0!important}
+.postag button{background:var(--panel,#fff)!important;color:var(--txt,#111)!important;box-shadow:inset 0 2px 0 var(--c),inset 0 -2px 0 var(--c),inset 1px 0 0 color-mix(in srgb,var(--txt,#111) 14%,transparent);cursor:pointer;padding:0 9px!important;font-size:11.5px;letter-spacing:.05em}
+.postag button:last-child{box-shadow:inset 0 2px 0 var(--c),inset 0 -2px 0 var(--c),inset -2px 0 0 var(--c),inset 1px 0 0 color-mix(in srgb,var(--txt,#111) 14%,transparent);border-radius:0 9px 9px 0!important}
+.postag button:hover{background:color-mix(in srgb,var(--c) 14%,var(--panel,#fff))!important}
+.postag button svg{width:14px;height:14px;display:block}
+.postag .ptbr{cursor:ns-resize;touch-action:none}
+.postag .ptbr.hidden{display:none!important}
+.brtag:hover{filter:brightness(1.05)}
+body.ptdragging,body.ptdragging *{cursor:ns-resize!important}
+/* KING_INDMENU: gear per indicator, foldable classic section */
+#ctx .mi{position:relative}
+#ctx .mi .mig{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;display:grid;place-items:center;border-radius:7px;color:var(--mut,#777);opacity:.75;transition:background .15s,opacity .15s}
+#ctx .mi .mig:hover{opacity:1;background:color-mix(in srgb,var(--txt,#111) 9%,transparent);color:var(--txt,#111)}
+#ctx .mi .mig svg{width:15px;height:15px;display:block}
+#ctx .mi:has(.mig){padding-right:40px}
+#ctx .mh.mhx{cursor:pointer;user-select:none}
+#ctx .mh.mhx:hover{color:var(--txt,#111)}
+/* KING_LOOKUP: go to a date without starting a session */
+.lkwrap{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:rgba(10,12,16,.35);backdrop-filter:blur(3px)}
+.lkwrap.hidden{display:none}
+.lk{width:min(1180px,94vw);height:min(780px,90vh);display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:var(--panel,#fff);color:var(--txt,#111);border:1px solid color-mix(in srgb,var(--txt,#111) 10%,transparent);box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
+.lkh{display:flex;align-items:center;gap:10px}.lkh b{font-size:18px}
+.lkx{width:36px;height:36px;display:grid!important;place-items:center;padding:0!important}.lkx svg{width:18px;height:18px}
+.lkbar{display:grid;grid-template-columns:1fr 110px auto;gap:8px}.lkbar input{min-height:42px;font-size:15px}
+.lktf{align-self:flex-start}
+.lkchart{flex:1;min-height:0;border-radius:12px;overflow:hidden;border:1px solid color-mix(in srgb,var(--txt,#111) 8%,transparent)}
+.lkfoot{display:flex;align-items:center;gap:10px}
+/* KING_CANCELSESS */
+.dp-cancel{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;margin:8px 0;border-radius:12px;background:color-mix(in srgb,#e5484d 7%,transparent)}
+.dp-cancel button{background:#e5484d!important;color:#fff!important;border:0!important}
+.dp-cancel button.armed{background:#b4232a!important;box-shadow:0 0 0 3px color-mix(in srgb,#e5484d 35%,transparent)}
+/* KING_TOOLBAR2 */
+#tools .tgx{display:none!important}
+#tools .tgrip.tgrip2{display:grid;place-items:center;cursor:pointer;font-size:0;height:30px}
+#tools .tgrip.tgrip2 svg{width:17px;height:17px;display:block}
+#tools.float{cursor:grab}
+body.tdragging,body.tdragging *{cursor:grabbing!important}
+#ctx .mi.mistar{display:grid;place-items:center;min-height:36px}
+#ctx .mi.mistar .mstar{width:20px;height:20px;color:#e0a100}
+.srh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* KING_STRATEDIT */
+.sted{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:60vh;overflow:auto;padding-right:2px}
+.stg{border-radius:14px;border:1px solid color-mix(in srgb,var(--txt,#111) 10%,transparent);background:var(--panel2,rgba(0,0,0,.02))}
+.sth{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.sth .stn{flex:1;min-height:34px;font-weight:600;font-size:15px;background:transparent;border-color:transparent}
+.sth .stn:focus{border-color:color-mix(in srgb,var(--txt,#111) 18%,transparent);background:var(--panel,#fff)}
+.stt,.stx{width:30px;height:30px;min-height:0!important;display:grid!important;place-items:center;padding:0!important;border-radius:8px;flex:none}
+.stt svg,.stx svg{width:15px;height:15px;display:block}
+.stt svg{transition:transform .18s}.stg.open .stt svg{transform:rotate(90deg)}
+.stx{color:var(--mut,#888)}.stx:hover{color:#e5484d}
+.stb{display:none;flex-direction:column;gap:6px;padding:0 10px 12px 48px}.stg.open .stb{display:flex}
+.str{display:flex;align-items:center;gap:8px}.str input{flex:1;min-height:34px}
+.stk{width:20px;text-align:right;font-size:12px;color:var(--mut,#888);font-variant-numeric:tabular-nums}
+.stadd,.stnew{align-self:flex-start}
+/* KING_STRATWIDE (King, Nov 28): the strategies editor gets a big window, rules read in full */
+#dlgbox.stbox{width:min(860px,94vw);max-width:none;max-height:88vh;overflow:auto}
+#dlgbox.stbox .sted{max-height:68vh;overflow-x:hidden}
+#dlgbox.stbox .stb{padding:0 14px 14px 52px}
+#dlgbox.stbox .str input,#dlgbox.stbox .stn{min-width:0;width:100%}
+#dlgbox.stbox .str input{min-height:40px;font-size:15px}
+@media(max-width:600px){#dlgbox.stbox .stb{padding:0 8px 12px 12px}}
+/* KING_SWEDISH side-by-side */
+#dlgbox.lcmpbox{width:min(1500px,96vw)!important;max-width:none!important}
+.lcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:min(76vh,820px)}
+.lcmp figure{margin:0;display:flex;flex-direction:column;gap:6px;min-height:0}
+.lcmp figcaption{font:600 13px/1 Geist,system-ui,sans-serif;color:var(--mut,#777);letter-spacing:.05em;text-transform:uppercase}
+.lcmp iframe{flex:1;width:100%;border:1px solid color-mix(in srgb,var(--txt,#111) 12%,transparent);border-radius:12px;background:var(--panel,#fff)}
+
+/* KING_LOOKLOAD (King, Nov 28): Load-more buttons at both ends of the go-to-date chart + new candles fade in */
+#lk-chart{position:relative}
+.lkmore{position:absolute;z-index:4;width:184px;white-space:nowrap;min-height:36px;padding:0 12px;border-radius:999px;font:500 13px var(--body,Inter,system-ui,sans-serif);border:1px solid color-mix(in srgb,var(--txt,#111) 14%,transparent);background:color-mix(in srgb,var(--panel,#fff) 94%,transparent);color:var(--txt,#111);box-shadow:0 6px 20px rgba(0,0,0,.12);cursor:pointer;transition:transform .15s,opacity .2s}
+.lkmore:hover{transform:translateY(-1px)}.lkmore:active{transform:scale(.98)}.lkmore:disabled{opacity:.7;cursor:progress}
+.lkfade{position:absolute;top:0;bottom:28px;z-index:3;pointer-events:none;opacity:1;transition:opacity .55s ease-out}
+.lkfade.go{opacity:0}
+@media(prefers-reduced-motion:reduce){.lkfade{transition:none}}
+/* KING_LOADSMOOTH: freshly loaded older candles fade in */
+.kfade{position:absolute;left:0;top:0;bottom:26px;z-index:2;pointer-events:none;opacity:1;transition:opacity .55s ease-out}.kfade.go{opacity:0}
+@media(prefers-reduced-motion:reduce){.kfade{transition:none}}
+/* KING_DM (King, Nov 28): pick Everyone or one friend above the chat */
+.dmbar{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 8px;scrollbar-width:none}.dmbar::-webkit-scrollbar{display:none}
+.dmbar button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px 4px 6px;border-radius:999px;border:1px solid color-mix(in srgb,var(--txt,#111) 12%,transparent);background:transparent;color:var(--mut,#777);font:500 13px var(--body,Inter,system-ui,sans-serif);cursor:pointer;position:relative;transition:transform .15s}
+.dmbar button:first-child{padding-left:10px}.dmbar button svg{width:16px;height:16px}
+.dmbar button.on{background:var(--panel,#fff);color:var(--txt,#111);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--txt,#111) 16%,transparent)}
+.dmbar button:active{transform:scale(.98)}
+.dmbar .dmdot{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--blue,#2f6fdb)}
+#setupw .at-host [data-at="person"]{display:none}  /* KING_SETUPNOCHART */
+/* KING_DMSIDE (King, Nov 28): chats sidebar beside the messages */
+.fchat .fchbody{display:grid;grid-template-columns:52px minmax(0,1fr);flex:1;min-height:0}
+.fchat .fchbody>.fch-list{min-height:0}
+.dmside{display:flex;flex-direction:column;gap:4px;padding:6px 6px 6px 0;overflow-y:auto;border-right:1px solid color-mix(in srgb,var(--txt,#111) 9%,transparent);scrollbar-width:none}
+.dmside::-webkit-scrollbar{display:none}
+.dmside button{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:5px;border-radius:12px;border:0;background:transparent;color:var(--mut,#777);font:500 13.5px var(--body,Inter,system-ui,sans-serif);cursor:pointer;text-align:left;transition:background .15s,transform .15s}
+.dmside button:hover{background:color-mix(in srgb,var(--txt,#111) 5%,transparent)}
+.dmside button:active{transform:scale(.98)}
+.dmside button.on{background:var(--panel,#fff);color:var(--txt,#111);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--txt,#111) 14%,transparent)}
+.dmside .dmall{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--txt,#111) 7%,transparent);color:var(--txt,#111)}
+.dmside .dmall svg{width:18px;height:18px}
+.dmside .dmn{display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dmside .dmdot{position:absolute;top:5px;left:31px;width:9px;height:9px;border-radius:50%;background:var(--blue,#2f6fdb);box-shadow:0 0 0 2px var(--bg,#fff)}
+.fchat.dmwide .fchbody{grid-template-columns:190px minmax(0,1fr)}
+.fchat.dmwide .dmside .dmn{display:block}
+.fchat.dmwide .dmside .dmdot{position:static;margin-left:auto}
+.fchat .dmbar{display:none}
+/* KING_SETUPSWATCH (King, Nov 28: setup tool colors blank on Luxury and other style themes): a style theme's button look must never
+   paint over a color swatch; the id selector outranks the theme rules */
+#setupw .sw-dot,#setupw .sw-dot:hover{background:var(--c)!important;border-radius:50%!important;border:2px solid color-mix(in srgb,var(--txt,#111) 18%,transparent)!important}
+#setupw .sw-dot.on{outline:2px solid var(--txt,#111)!important;outline-offset:2px}
+/* KING_DMSIDE: keep the app's normal button look off the chat list */
+body .fchat .dmside button{all:unset;box-sizing:border-box;position:relative;display:flex!important;align-items:center;gap:10px;width:100%;min-height:44px;padding:5px!important;border-radius:12px!important;cursor:pointer;color:var(--mut,#777);font:500 13.5px var(--body,Inter,system-ui,sans-serif);transition:background .15s,transform .15s}
+body .fchat .dmside button:hover{background:color-mix(in srgb,var(--txt,#111) 6%,transparent)!important}
+body .fchat .dmside button.on{background:var(--panel,#fff)!important;color:var(--txt,#111);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--txt,#111) 14%,transparent)!important}
+body .fchat .dmside button:focus-visible{outline:2px solid var(--txt,#111);outline-offset:1px}
+body .fchat .dmside{padding:8px 6px 8px 2px}
+/* KING_GETAPPBTN (King, Nov 28: the Windows download button had no readable text on Luxury): link-buttons take the button's text color */
+body a.primary,body a.primary:visited{color:var(--inktxt,#fff)!important;text-decoration:none}
+body.ui2.at-luxury a.primary,body.ui2.at-luxury a.primary:visited{color:#0b0a08!important;background:linear-gradient(135deg,#e6c98a,#b08a45)!important}
+a.gdl{display:flex;align-items:center;justify-content:center;min-height:44px;font-weight:600}
+
+/* KING_AUTHCLEAN (Nov 28): nothing from the trading screen floats over the sign-in card (King saw the favorites bar + order pad on test.kairos) */
+body:has(#auth:not(.hidden)) :is(#favbar,#qzbar,#pad,#dock,#tfbar,#xpbar){display:none!important}
+/* KING_APPNOGET (Nov 28): inside the installed app there's nothing to "get" */
+html.kz-desktop :is(#a-get,#s-get){display:none!important}
+/* KING_FRESHRUN: TEST-only fresh account button on the sign-in card */
+.authcard .freshbtn{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed var(--edge);background:transparent;color:var(--txt);font-weight:500}
+.authcard .freshbtn span{font-size:12px;color:var(--mut);font-weight:400}
+#auth .linkbtn{background:none;border:0;padding:6px 0 0;color:var(--mut);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:center}
+/* KING_NOTETIP (Nov 28): the Reese hover tip was ivory on ivory in Onyx; now readable on every theme, and notes wrap */
+body #rhtip,body.ui2 #rhtip{background:var(--panel,#1a1917)!important;color:var(--txt,#ece8e0)!important;border:1px solid var(--edge,rgba(236,232,224,.12))!important;max-width:340px;white-space:normal;font-weight:500;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#rhtip .rhn{font-weight:400}#rhtip .rhn span{color:var(--mut,#a7a196);margin-right:4px;font-weight:600}#rhtip>div+div{margin-top:6px}

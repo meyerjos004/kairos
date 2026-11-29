@@ -1,0 +1,124 @@
+/* KING_IVORY + KING_ONYX (Nov 22): King's look. Soft, professional, elegant, matched to the OTHRYS logo.
+   Ivory = light (sits on Daylight's fixes: body.ui2.ui2-light.ui2-iv.ui2-ivory). Onyx = dark (body.ui2.ui2-dark.ui2-iv.ui2-onyx).
+   Rules: warm paper / warm ink, readable serif (Newsreader) for titles and the key numbers, Bodoni only for the wordmark,
+   hairline borders, almost no shadow, quiet green/red only for money, no purple/orange, nothing glossy, 3D or glowing. */
+@font-face{font-family:"Newsreader";src:url(assets/fonts/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(assets/fonts/newsreader-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(assets/fonts/newsreader-latin-600-normal.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(assets/fonts/bodoni-moda-latin-500-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(assets/fonts/bodoni-moda-latin-600-normal.woff2) format("woff2");font-weight:600 900;font-display:swap}
+body.ui2-iv{--serif:"Newsreader",Georgia,"Times New Roman",serif;--mark:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif}
+body.ui2-ivory{
+  --bg:#f7f5f0;--bg2:#f4f1ea;--panel:#fcfbf8;--panel2:#f8f6f1;--glass:#fcfbf8;--glass2:#f8f6f1;
+  --line:rgba(20,18,14,.08);--edge:rgba(20,18,14,.11);--sel:rgba(20,18,14,.05);
+  --txt:#1b1a17;--mut:#5b574f;--mut2:#6e695f;--acc:#1b1a17;--acc2:#3a362e;
+  --up:#1f6f4e;--dn:#a8343a;--warn:#8a6417;
+  --hov:rgba(20,18,14,.045);--chip:rgba(20,18,14,.035);--ink:#1b1a17;--inktxt:#fbf9f4;--shadow:0 10px 30px rgba(40,32,20,.07);
+}
+body.ui2-onyx{
+  --bg:#121110;--bg2:#151413;--panel:#1a1917;--panel2:#201f1c;--glass:#1a1917;--glass2:#201f1c;
+  --line:rgba(236,232,224,.07);--edge:rgba(236,232,224,.10);--sel:rgba(236,232,224,.06);
+  --txt:#ece8e0;--mut:#a7a196;--mut2:#8d887e;--acc:#ece8e0;--acc2:#d6d0c4;
+  --up:#5bb48f;--dn:#d36a70;--warn:#d3a85a;
+  --hov:rgba(236,232,224,.05);--chip:rgba(236,232,224,.04);--ink:#ece8e0;--inktxt:#121110;--shadow:0 14px 36px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+html:has(body.ui2-ivory){background:#f7f5f0}html:has(body.ui2-onyx){background:#121110}
+/* surfaces: paper on paper, hairlines */
+body.ui2-iv .glass,body.ui2-iv .card,body.ui2-iv .dlg,body.ui2-iv .menu,body.ui2-iv .tools.float{border-color:var(--edge)!important}
+body.ui2-iv .card,body.ui2-iv .stats div,body.ui2-iv #st-kpi>div{box-shadow:none!important;background:var(--panel)!important}
+body.ui2-ivory .pad,body.ui2-ivory .favbar,body.ui2-ivory .menu,body.ui2-ivory .tools.float{background:rgba(252,251,248,.97)!important;box-shadow:0 12px 34px rgba(40,32,20,.09)!important}
+body.ui2-onyx .pad,body.ui2-onyx .favbar,body.ui2-onyx .menu,body.ui2-onyx .tools.float{background:rgba(26,25,23,.97)!important;box-shadow:0 14px 36px rgba(0,0,0,.4)!important}
+/* type: readable serif for titles + the key numbers (regular weight, not heavy) */
+body.ui2-iv .vh,body.ui2-iv h2,body.ui2-iv .dlg h3{font-family:var(--serif)!important;font-weight:500;letter-spacing:-.005em;font-size:24px}
+body.ui2-iv .dlg h3{font-size:21px}
+body.ui2-iv .brand{font-family:var(--mark)!important;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+body.ui2-iv #st-kpi b{font-family:var(--serif)!important;font-weight:500;font-size:27px;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums}
+body.ui2-iv #st-kpi b .kpis{font-family:var(--body)!important;font-size:11.5px}
+body.ui2-iv #st-kpi span,body.ui2-iv .stats div span,body.ui2-iv .card h4{text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:var(--mut)}
+body.ui2-iv #st-week .kvs b{font-family:var(--serif);font-weight:500;font-size:18px}
+body.ui2-iv .dlscore{font-family:var(--serif)!important;font-weight:500}
+/* controls: ink, not blue */
+body.ui2-iv button.primary,body.ui2-iv .primary{background:var(--ink)!important;color:var(--inktxt)!important}
+body.ui2-iv .seg button.on,body.ui2-iv .tf.on,body.ui2-iv .btab.on,body.ui2-iv #ftabs button.on{background:var(--panel)!important;color:var(--txt)!important;box-shadow:inset 0 0 0 1px var(--edge)!important}
+body.ui2-onyx .seg button.on,body.ui2-onyx .tf.on,body.ui2-onyx .btab.on,body.ui2-onyx #ftabs button.on{background:var(--panel2)!important}
+body.ui2-iv input:focus,body.ui2-iv select:focus,body.ui2-iv textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--sel)}
+body.ui2-iv a{color:var(--txt);text-decoration-color:var(--edge)}
+body.ui2-iv #pbuy,body.ui2-iv button.buy{background:var(--up)!important;color:#fbf9f4!important}
+body.ui2-iv #psell,body.ui2-iv button.sell{background:var(--dn)!important;color:#fbf9f4!important}
+body.ui2-onyx #pbuy,body.ui2-onyx button.buy,body.ui2-onyx #psell,body.ui2-onyx button.sell{color:#121110!important}
+body.ui2-iv :is(.tf,.tool,.ib,.pb,.ranges button,.btab){border-color:transparent}
+body.ui2-iv :is(.tf,.ranges button,.btab):hover{border-color:var(--edge)}
+body.ui2-iv ::selection{background:var(--sel)}
+
+/* KING_MAST (Nov 22, King picked shell B): masthead. Pages run across the top as icon + word, the K logo + KAIROS wordmark
+   on the left, the account numbers in a row under it, the chart gets the full width. Desktop only; phones keep the bottom bar. */
+body.ui2-iv{--blue:#2f6fdb;--blue2:#2a63c6}body.ui2-onyx{--blue:#6b9cf0;--blue2:#5b8de6}
+.kmark,.kword{display:none}
+@media (min-width:901px), (pointer:fine) {
+  body.ui2-iv #app{flex-direction:column}
+  body.ui2-iv .rail{width:100%!important;height:58px;flex:none;flex-direction:row;align-items:center;gap:2px;padding:0 18px!important;border-right:0!important;border-bottom:1px solid var(--line);background:var(--bg)!important;overflow:visible}
+  body.ui2-iv .rail .rgrip,body.ui2-iv #railx{display:none!important}
+  body.ui2-iv .rlogo{height:auto;margin:0 26px 0 0!important;gap:11px;align-items:center;cursor:default}
+  body.ui2-iv .rlogo img{display:none}
+  body.ui2-iv .kmark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--inktxt);font:600 19px/1 var(--mark);padding-top:2px}
+  body.ui2-iv .kword{display:block;font:600 15px var(--mark);letter-spacing:.24em;color:var(--txt)}
+  body.ui2-iv .rail .vtab{width:auto!important;height:36px!important;padding:0 11px!important;gap:7px;border-radius:9px;color:var(--mut);position:relative;justify-content:center}
+  body.ui2-iv .rail .vtab svg{width:17px;height:17px}
+  body.ui2-iv .rail .vtab .rl{display:block!important;position:static!important;opacity:1!important;transform:none!important;pointer-events:none;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;color:inherit!important;font:500 13.5px var(--body)!important;letter-spacing:0}
+  body.ui2-iv .rail .ri{border:0!important;background:transparent;box-shadow:none!important}
+  body.ui2-iv .rail .ri::before{display:none!important}
+  body.ui2-iv .rail .vtab:hover{background:var(--hov);color:var(--txt)}
+  body.ui2-iv .rail .vtab.on{color:var(--txt);background:transparent}
+  body.ui2-iv .rail .vtab.on:after{content:"";position:absolute;left:11px;right:11px;bottom:-11px;height:1.5px;background:var(--ink);border-radius:2px}
+  body.ui2-iv .rail .ri:not(.vtab){width:34px!important;height:34px!important;padding:0!important}
+  body.ui2-iv .rail .ri:not(.vtab) .rl{display:none!important}
+  body.ui2-iv .rail .avatar{margin:0 4px}
+  body.ui2-iv .rail .rsp{flex:1}
+  body.ui2-iv .main{flex:1;min-height:0;min-width:0}
+  /* account row */
+  body.ui2-iv header.top{background:var(--bg)!important;border-bottom:1px solid var(--line);height:64px!important;gap:30px!important;padding:0 26px!important;border-radius:0!important;margin:0!important;box-shadow:none!important}
+  body.ui2-iv header.top .kv label{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+  body.ui2-iv header.top .kv b{font:500 17px var(--serif)!important;font-variant-numeric:lining-nums tabular-nums}
+  body.ui2-iv header.top .kv:first-of-type b{font-size:22px!important}
+  body.ui2-iv header.top .acct{font-weight:500;background:transparent!important;border-color:var(--line)!important}
+  body.ui2-iv header.top .acct img.logo{display:none}
+}
+@media (min-width:901px) and (max-width:1380px), (pointer:fine) and (max-width:1380px) { body.ui2-iv .rail .vtab .rl{display:none!important} body.ui2-iv .rail .vtab{padding:0 10px!important} }   /* KING_RESIZE: below 1380 every tab goes icon-only (with its name on hover) instead of some losing labels */
+@media (min-width:901px) and (max-width:1000px), (pointer:fine) and (max-width:1000px) { body.ui2-iv .kword{display:none} }
+/* King: every skip button and every buy button is blue */
+body.ui2-iv #pbuy,body.ui2-iv button.buy{background:var(--blue)!important;color:#fff!important}
+body.ui2-onyx #pbuy,body.ui2-onyx button.buy{color:#0f1420!important}
+body.ui2-iv .skips button,body.ui2-iv #skipny,body.ui2-iv #skipasia,body.ui2-iv [id^="skip"],body.ui2-iv .skipbtn{color:var(--blue)!important;border-color:color-mix(in srgb,var(--blue) 45%,transparent)!important}
+body.ui2-iv .skips button:hover,body.ui2-iv [id^="skip"]:hover{background:color-mix(in srgb,var(--blue) 12%,transparent)!important}
+
+/* KING_THEMEALL: a person's theme restyles everything (vars come inline from THEME_UI). Skins keep their backdrop across the whole site. */
+body.ui2.themed .rail,body.ui2.themed header.top{background:var(--bg)!important}
+body.ui2.skinon,body.ui2.waifu{background:#07090d var(--wbgimg,none) center/cover fixed no-repeat!important}
+body.ui2.skinon #app,body.ui2.waifu #app,body.ui2.skinon .main,body.ui2.waifu .main{background:transparent!important}
+body.ui2.skinon .rail,body.ui2.skinon header.top,body.ui2.waifu .rail,body.ui2.waifu header.top{background:var(--panel)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+body.ui2.skinon .view,body.ui2.waifu .view{background:transparent!important}
+body.ui2.skin-sweden .rail .vtab.on:after{background:#fecc02;height:2px}
+body.ui2.skin-sweden header.top{box-shadow:inset 0 -2px 0 rgba(254,204,2,.55),inset 0 -4px 0 rgba(47,111,181,.55)!important}
+body.ui2.skin-sweden .kmark{background:#fecc02;color:#0b1a2c}
+body.ui2.skin-rave .kmark{background:#020309;color:#20f0ff;box-shadow:0 0 0 1px rgba(32,240,255,.6),0 0 14px rgba(32,240,255,.45)}
+body.ui2.skin-rave .rail .vtab.on:after{background:linear-gradient(90deg,#20f0ff,#ff3ea5);height:2px}
+body.ui2.waifu .kmark{background:#ffd1dc;color:#2a1420}
+/* Legacy (King dark): the faintest cold edge light on the frame, nothing glowing */
+body.ui2[data-theme="king-dark"] .rail{box-shadow:inset 0 -1px 0 rgba(111,211,230,.22)}
+body.ui2[data-theme="king-dark"] .rail .vtab.on:after{background:#6fd3e6}
+/* Rave without the lasers (King, Nov 22): the light beams are gone; the beat flash stays but darker */
+body.skin-rave #wpetals b{display:none!important}
+@media (min-width:901px), (pointer:fine) { body.ui2-iv .favbar:not(.docked){top:150px;z-index:45} }   /* KING_MAST: the floating favorites bar sits under the masthead + account row */
+@media (min-width:901px), (pointer:fine) { body.ui2-iv .media{top:136px;z-index:61} }   /* KING_MAST: media window opens under the masthead + account row */
+
+/* KING_FLAT (Nov 22): flat bars; frosted glass only on things that float over the chart */
+body.ui2-iv .symsearch select{border:0!important;background:transparent!important;box-shadow:none!important;padding:0 16px 0 2px!important;height:auto!important;border-radius:0!important}
+body.ui2-iv .symsearch{background:transparent!important;border-color:var(--line)!important}
+body.ui2-iv .tbar,body.ui2-iv .dock,body.ui2-iv .work{box-shadow:none!important;border-radius:0!important}
+body.ui2-iv :is(.pad,.menu,.favbar:not(.docked),.tools.float,.media,.dlg,#toast){-webkit-backdrop-filter:blur(18px) saturate(1.1)!important;backdrop-filter:blur(18px) saturate(1.1)!important}
+body.ui2-ivory :is(.pad,.menu,.favbar:not(.docked),.tools.float,.media){background:rgba(252,251,248,.82)!important}
+body.ui2-onyx :is(.pad,.menu,.favbar:not(.docked),.tools.float,.media){background:rgba(26,25,23,.80)!important}
+body.ui2-iv :is(.pad,.menu,.tools.float,.media,.dlg){box-shadow:0 10px 30px rgba(0,0,0,.10)!important}
+body.ui2-iv .symsearch .ddb{border:0!important;background:transparent!important;box-shadow:none!important;min-width:0!important;padding:4px 4px 4px 2px!important;font:600 13px var(--mono)}
+body.ui2-iv .symsearch{padding:0 6px 0 10px!important}

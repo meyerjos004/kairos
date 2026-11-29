@@ -1,0 +1,232 @@
+/* KING_SETUPTHEMES2 (Nov 28): the theme picker looks the same in setup as in Settings */
+/* KING_APPTHEMES (Nov 22): app themes from Settings. Colors come from inline vars (app.js appTheme); this file adds each style's shape, type and motion.
+   Only active when no specialty chart skin is on (body.apptheme). */
+@font-face{font-family:"Press Start 2P";src:url(assets/fonts/press-start-2p-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Silkscreen";src:url(assets/fonts/silkscreen-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VT323";src:url(assets/fonts/vt323-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify Sans";font-weight:400;src:url(assets/fonts/pixelify-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify Sans";font-weight:600 800;src:url(assets/fonts/pixelify-sans-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:600 800;src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:500;src:url(assets/fonts/nunito-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:600 700;src:url(assets/fonts/nunito-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:800 900;src:url(assets/fonts/nunito-latin-800-normal.woff2) format("woff2");font-display:swap}
+
+/* ---------- Settings picker ---------- */
+:is(#s-themes,#setupw .at-host){display:block!important}
+:is(#s-themes,#setupw .at-host) .atgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+:is(#s-themes,#setupw .at-host) .atc{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--txt);cursor:pointer;transition:border-color .2s,transform .2s}
+:is(#s-themes,#setupw .at-host) .atc:hover{transform:translateY(-1px);border-color:var(--edge)}
+:is(#s-themes,#setupw .at-host) .atc.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+:is(#s-themes,#setupw .at-host) .atc span{display:flex;flex-direction:column;line-height:1.2}:is(#s-themes,#setupw .at-host) .atc b{font-size:13px;font-weight:600}:is(#s-themes,#setupw .at-host) .atc em{font-style:normal;font-size:11px;color:var(--mut)}
+:is(#s-themes,#setupw .at-host) .atsw{display:flex;flex:none;width:34px;height:34px;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}:is(#s-themes,#setupw .at-host) .atsw b{flex:1}
+:is(#s-themes,#setupw .at-host) .atlbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
+:is(#s-themes,#setupw .at-host) .atrb{display:flex;flex-wrap:wrap;gap:10px}
+:is(#s-themes,#setupw .at-host) .atdot{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;color:var(--mut);font-size:11px;cursor:pointer;padding:0}
+:is(#s-themes,#setupw .at-host) .atdot i{width:34px;height:34px;border-radius:50%;background:hsl(var(--h) 75% 52%);box-shadow:0 0 0 2px var(--bg),0 0 0 3px transparent;transition:transform .2s,box-shadow .2s}
+:is(#s-themes,#setupw .at-host) .atdot:hover i{transform:scale(1.08)}:is(#s-themes,#setupw .at-host) .atdot.on i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}:is(#s-themes,#setupw .at-host) .atdot.on{color:var(--txt)}
+:is(#s-themes,#setupw .at-host) .atsub{padding:2px 0 4px;animation:kmUp .35s cubic-bezier(.22,1,.36,1) backwards}
+:is(#s-themes,#setupw .at-host) .atsh{display:flex;flex-wrap:wrap;gap:8px}
+:is(#s-themes,#setupw .at-host) .atsh button{display:flex;align-items:center;gap:7px;padding:6px 11px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--txt);font-size:12px;cursor:pointer}
+:is(#s-themes,#setupw .at-host) .atsh button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+:is(#s-themes,#setupw .at-host) .atsh i{position:relative;width:22px;height:22px;border-radius:50%;overflow:hidden}:is(#s-themes,#setupw .at-host) .atsh i b{position:absolute;right:0;bottom:0;width:11px;height:11px}
+:is(#s-themes,#setupw .at-host) .atvib{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut);max-width:420px}:is(#s-themes,#setupw .at-host) .atvib input{flex:1;accent-color:var(--ink)}
+:is(#s-themes,#setupw .at-host) .atnote{margin-bottom:10px}
+
+/* ---------- shared: swap the logo for Original KAIROS ---------- */
+#atfx{display:none}
+body.ui2.at-kairos .rlogo .kmark{display:none!important}
+body.ui2.at-kairos .rlogo img{display:block!important;width:30px!important;height:30px!important;border-radius:8px;position:static!important;opacity:1!important}
+body.ui2.at-kairos .rlogo .kword{color:#ecebf3!important}
+body.ui2.at-kairos #navline{background:linear-gradient(90deg,#a78bfa,#ff4d5e)!important}
+
+/* ---------- Blocky (Minecraft style, all original textures) ---------- */
+body.ui2.at-blocky{font-family:"Pixelify Sans",system-ui,sans-serif!important;
+  background:#3b3b3b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' shape-rendering='crispEdges'%3E%3Crect width='64' height='64' fill='%23454545'/%3E%3Cpath fill='%23505050' d='M0 0h16v8H0zM24 8h16v8H24zM48 0h16v16H48zM8 24h16v8H8zM32 32h16v8H32zM0 48h16v16H0zM40 48h8v16h-8z'/%3E%3Cpath fill='%233a3a3a' d='M16 16h8v8h-8zM40 16h8v8h-8zM24 40h8v8h-8zM56 32h8v8h-8zM8 40h8v8H8z'/%3E%3C/svg%3E")!important;image-rendering:pixelated}
+body.ui2.at-blocky :is(h1,h2,h3,h4,.vh,.seth,.kword,.rl,.vtab){font-family:"Silkscreen","Pixelify Sans",monospace!important;letter-spacing:.02em}
+body.ui2.at-blocky .rail{background:#866043 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'%3E%3Crect width='32' height='32' fill='%23866043'/%3E%3Cpath fill='%23744f35' d='M4 4h4v4H4zM20 8h4v4h-4zM12 20h4v4h-4zM26 24h4v4h-4z'/%3E%3Cpath fill='%2396704f' d='M14 6h4v4h-4zM2 22h4v4H2zM24 16h4v4h-4z'/%3E%3C/svg%3E")!important;border-top:8px solid #5d9b2f;border-bottom:4px solid #4a3324!important;box-shadow:inset 0 2px 0 #7fbf47}
+body.ui2.at-blocky :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,.toast,#qmtip,#rhtip,.tip,.ddm,.lblpop,.cspop,.csbox,#review,.botpop,.fbpop,.tplpop,.tbar,.toolbar .pill){border-radius:0!important;background:#c6c6c6!important;color:#2a2a2a!important;border:3px solid #1e1e1e!important;box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #555!important}
+body.ui2.at-blocky :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,.toast,#qmtip,#rhtip,.tip,.ddm,.lblpop,.cspop,.csbox,#review,.botpop,.fbpop,.tplpop) :is(.muted,span,em,label){color:#3f3f3f!important}
+body.ui2.at-blocky :is(:is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)),.btn,select,input){border-radius:0!important;font-family:inherit!important}
+body.ui2.at-blocky :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)):not(.atdot):not(.vtab){background:#8b8b8b!important;color:#fff!important;border:2px solid #1e1e1e!important;box-shadow:inset 2px 2px 0 #b9b9b9,inset -2px -3px 0 #5a5a5a!important;text-shadow:2px 2px 0 #3f3f3f}
+body.ui2.at-blocky :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)):not(.atdot):not(.vtab):hover{background:#7e95c9!important;box-shadow:inset 2px 2px 0 #a7bbea,inset -2px -3px 0 #4d5f8c!important}
+body.ui2.at-blocky :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)).primary{background:#5d9b2f!important;box-shadow:inset 2px 2px 0 #86c55a,inset -2px -3px 0 #3c6a1c!important}
+body.ui2.at-blocky :is(input,select,textarea){background:#000!important;color:#fff!important;border:2px solid #a0a0a0!important}
+body.ui2.at-blocky .rail .vtab{color:#fff!important;text-shadow:2px 2px 0 #3f2a1c}
+body.ui2.at-blocky #navline{background:#fff!important;height:4px!important;border-radius:0!important}
+
+/* ---------- Pixel (soft pixel art) ---------- */
+body.ui2.at-pixel{font-family:"Pixelify Sans",system-ui,sans-serif!important;background:#f4efe6 radial-gradient(#e6dccb 1px,transparent 1.5px) 0 0/8px 8px!important}
+body.ui2.at-pixel :is(h1,h2,h3,h4,.vh,.seth,.kword){font-family:"Silkscreen",monospace!important;letter-spacing:.03em}
+body.ui2.at-pixel :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,.toast,#qmtip,#rhtip,.tip,.ddm,.lblpop,.cspop,.csbox,#review,.botpop,.fbpop,.tplpop,:is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)),select,input,.pill,.chip){border-radius:0!important;border-color:transparent!important;
+  box-shadow:0 -3px 0 0 #2d2438,0 3px 0 0 #2d2438,-3px 0 0 0 #2d2438,3px 0 0 0 #2d2438,4px 7px 0 0 rgba(45,36,56,.18)!important}
+body.ui2.at-pixel :is(:is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)),select,input){box-shadow:0 -2px 0 0 #2d2438,0 2px 0 0 #2d2438,-2px 0 0 0 #2d2438,2px 0 0 0 #2d2438!important}
+body.ui2.at-pixel :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)).primary{background:#5b4b8a!important;color:#fffaf0!important}
+body.ui2.at-pixel :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)):active{transform:translate(2px,2px)}
+body.ui2.at-pixel .rail{background:#fffaf0!important;border-bottom:3px solid #2d2438!important}
+body.ui2.at-pixel #navline{border-radius:0!important;height:4px!important;background:#ffb1c1!important}
+
+/* ---------- 8-bit (old console) ---------- */
+body.ui2.at-bit8{font-family:"Pixelify Sans",system-ui,sans-serif!important;background:#000!important}
+body.ui2.at-bit8 :is(h1,h2,h3,h4,.vh,.seth,.kword,.rl,.vtab,#st-kpi>div>span){font-family:"Press Start 2P",monospace!important;font-size:max(9px,.72em)!important;line-height:1.5;letter-spacing:0!important;text-transform:uppercase}
+body.ui2.at-bit8 .vh,body.ui2.at-bit8 .seth{font-size:14px!important;color:#f8b800!important}
+body.ui2.at-bit8 :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,.toast,#qmtip,#rhtip,.tip,.ddm,.lblpop,.cspop,.csbox,#review,.botpop,.fbpop,.tplpop){border-radius:0!important;background:#000!important;border:4px solid #fcfcfc!important;box-shadow:none!important;outline:2px solid #000;outline-offset:-8px}
+body.ui2.at-bit8 :is(:is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)),select,input,.pill,.chip){border-radius:0!important;border:3px solid #fcfcfc!important;background:#000!important;color:#fcfcfc!important;box-shadow:3px 3px 0 #0078f8!important}
+body.ui2.at-bit8 :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)).primary{background:#e40058!important;box-shadow:3px 3px 0 #f8b800!important}
+body.ui2.at-bit8 :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)):active{transform:translate(3px,3px);box-shadow:none!important}
+body.ui2.at-bit8 .rail{background:#0078f8!important;border-bottom:4px solid #fcfcfc!important}
+body.ui2.at-bit8 .rail .vtab{color:#fcfcfc!important}
+body.ui2.at-bit8 .rail .vtab.on:before{content:"▶";position:absolute;left:2px;color:#f8b800;font-size:9px;animation:at8 .5s steps(1) infinite}
+body.ui2.at-bit8 #navline{background:#f8b800!important;height:4px!important;border-radius:0!important}
+@keyframes at8{50%{opacity:0}}
+
+/* ---------- Terminal ---------- */
+body.ui2.at-terminal,body.ui2.at-terminal :is(:is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)),input,select,textarea){font-family:"VT323",ui-monospace,"SFMono-Regular",Consolas,monospace!important}
+body.ui2.at-terminal{font-size:17px;text-shadow:0 0 6px rgba(61,255,122,.35)}
+body.ui2.at-terminal :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,.toast,#qmtip,#rhtip,.tip,.ddm,.lblpop,.cspop,.csbox,#review,.botpop,.fbpop,.tplpop,:is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)),select,input,.pill,.chip,.tbar){border-radius:0!important;box-shadow:none!important}
+body.ui2.at-terminal :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,.toast,#qmtip,#rhtip,.tip,.ddm,.lblpop,.cspop,.csbox,#review,.botpop,.fbpop,.tplpop){border:1px solid rgba(61,255,122,.35)!important;background:#040a04!important}
+body.ui2.at-terminal :is(.vh,.seth,h3,h4):before{content:"> ";opacity:.7}
+body.ui2.at-terminal .vh:after{content:"_";animation:atBlink 1s steps(1) infinite;margin-left:2px}
+body.ui2.at-terminal :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)).primary{background:#3dff7a!important;color:#030703!important;text-shadow:none}
+body.ui2.at-terminal :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)):not(.primary){background:transparent!important;border:1px solid rgba(61,255,122,.45)!important;color:#3dff7a!important}
+body.ui2.at-terminal :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)):not(.primary):hover{background:#3dff7a!important;color:#030703!important}
+body.ui2.at-terminal .kword{font-family:"VT323",monospace!important;letter-spacing:.3em!important}
+body.ui2.at-terminal .rlogo .kmark{background:transparent!important;color:#3dff7a!important;box-shadow:inset 0 0 0 1px #3dff7a!important;border-radius:8px!important}
+body.ui2.at-terminal #atfx{display:block;position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+body.ui2.at-terminal #atfx i{display:none}
+@keyframes atBlink{50%{opacity:0}}
+
+/* ---------- Luxury ---------- */
+body.ui2.at-luxury :is(h1,h2,h3,.vh,.seth,.kword){font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:600!important;letter-spacing:.04em;font-size:max(1.15em,22px)}
+body.ui2.at-luxury :is(.vh,.seth){font-size:1.7em!important;letter-spacing:.06em}
+body.ui2.at-luxury .kword{letter-spacing:.42em!important;color:#c9a45c!important}
+body.ui2.at-luxury .rlogo .kmark{background:linear-gradient(135deg,#e6c98a,#9b7a3c)!important;color:#0b0a08!important}
+body.ui2.at-luxury :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,.toast,#qmtip,#rhtip,.tip,.ddm,.lblpop,.cspop,.csbox,#review,.botpop,.fbpop,.tplpop){border-radius:14px!important;border:1px solid rgba(201,164,92,.28)!important;box-shadow:inset 0 1px 0 rgba(201,164,92,.10)!important;background:linear-gradient(180deg,#14110c,#0f0d0a)!important}
+body.ui2.at-luxury :is(:is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)),select,input,.pill,.chip){border-radius:2px!important}
+body.ui2.at-luxury :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)).primary{background:linear-gradient(135deg,#e6c98a,#b08a45)!important;color:#0b0a08!important;border:0!important}
+body.ui2.at-luxury :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)):not(.primary){border:1px solid rgba(201,164,92,.35)!important;background:transparent!important;color:#efe1c0!important}
+body.ui2.at-luxury .rail{border-bottom:1px solid rgba(201,164,92,.35)!important}
+body.ui2.at-luxury #navline{background:linear-gradient(90deg,#9b7a3c,#e6c98a,#9b7a3c)!important;height:1px!important}
+body.ui2.at-luxury :is(.muted,small,.small,label){letter-spacing:.03em}
+
+/* ---------- Frutiger Aero ---------- */
+body.ui2.at-aero,body.ui2.at-aero :is(:is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)),input,select){font-family:"Segoe UI","Nunito",system-ui,sans-serif!important}
+body.ui2.at-aero{background:linear-gradient(180deg,#9fdcff 0%,#d9f1ff 45%,#eefaff 70%,#c9efb4 100%) fixed!important}
+body.ui2.at-aero :is(h1,h2,h3,h4,.vh,.seth,.kword){font-family:"Nunito","Segoe UI",sans-serif!important;font-weight:800!important}
+body.ui2.at-aero .kword{background:linear-gradient(180deg,#2aa9ff,#0a6fc2);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+body.ui2.at-aero :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,.toast,#qmtip,#rhtip,.tip,.ddm,.lblpop,.cspop,.csbox,#review,.botpop,.fbpop,.tplpop,.tbar){border-radius:14px!important;border:1px solid rgba(255,255,255,.95)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.55) 50%,rgba(235,248,255,.6))!important;backdrop-filter:blur(12px) saturate(1.3)!important;-webkit-backdrop-filter:blur(12px) saturate(1.3)!important;
+  box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(20,100,160,.16)!important}
+body.ui2.at-aero :is(:is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)),select,input,.pill,.chip){border-radius:999px!important}
+body.ui2.at-aero :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)){background:linear-gradient(180deg,#ffffff,#e3f3ff 50%,#cfeaff 51%,#e9f6ff)!important;border:1px solid #8cc6ee!important;color:#0c2c44!important;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,60,120,.2)!important}
+body.ui2.at-aero :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)).primary{background:linear-gradient(180deg,#8be0ff,#33b4f5 48%,#0e8fe0 52%,#38b8f5)!important;color:#fff!important;border-color:#0a78c2!important;text-shadow:0 1px 1px rgba(0,60,120,.5)}
+body.ui2.at-aero .rail{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(220,242,255,.75))!important;backdrop-filter:blur(10px);border-bottom:1px solid #fff!important;box-shadow:0 4px 16px rgba(20,100,160,.12)}
+body.ui2.at-aero #navline{background:linear-gradient(90deg,#33b4f5,#7ed957)!important;height:3px!important}
+body.ui2.at-aero #atfx{display:none!important}   /* KING_NOBUBBLES (King, Nov 24): no floating bubbles over the page */
+body.ui2.at-aero #atfx i{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(180,230,255,.35) 40%,rgba(120,200,255,.08) 70%,transparent);border:1px solid rgba(255,255,255,.6);animation:atBub 22s linear infinite}
+body.ui2.at-aero #atfx i:nth-child(1){width:120px;height:120px;left:8%;bottom:-140px}
+body.ui2.at-aero #atfx i:nth-child(2){width:70px;height:70px;left:62%;bottom:-90px;animation-duration:17s;animation-delay:-6s}
+body.ui2.at-aero #atfx i:nth-child(3){width:180px;height:180px;left:82%;bottom:-200px;animation-duration:28s;animation-delay:-12s}
+@keyframes atBub{to{transform:translateY(-125vh)}}
+
+/* ---------- 3D: keyboard keys (KING_KEYCAPS) ---------- */
+body.ui2.at-d3{background:#e3e6ec!important}
+body.ui2.at-d3 :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,.toast,#qmtip,#rhtip,.tip,.ddm,.lblpop,.cspop,.csbox,#review,.botpop,.fbpop,.tplpop){border-radius:16px!important;border:1px solid #fff!important;
+  background:linear-gradient(180deg,#fbfcfe,#eef1f6)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(28,34,48,.05),0 3px 0 #cfd4de,0 6px 0 #b9c0cd,0 18px 26px -12px rgba(28,34,48,.35)!important}
+body.ui2.at-d3 :is(.card,.jw,#st-kpi>div){transition:transform .3s cubic-bezier(.95,.05,.795,.035),box-shadow .3s}
+body.ui2.at-d3 :is(.card,.jw,#st-kpi>div):hover{transform:translateY(-2px)}
+body.ui2.at-d3 :is(button:not(.rail *):not(.atdot)){border-radius:9px!important;border:1px solid #cdd3dd!important;color:#2b3242!important;font-weight:600;
+  background:radial-gradient(120% 90% at 50% 0%,#ffffff 0%,#f2f4f8 55%,#e6e9ef 100%)!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 rgba(28,34,48,.07),inset 0 0 0 3px rgba(255,255,255,.5),0 4px 0 #aeb5c3,0 5px 0 #9ea6b5,0 8px 10px -2px rgba(28,34,48,.3)!important;
+  transform:translateY(-3px);transition:transform .07s ease-out,box-shadow .07s ease-out!important}
+body.ui2.at-d3 :is(button:not(.rail *):not(.atdot)):hover{background:radial-gradient(120% 90% at 50% 0%,#ffffff 0%,#f6f8fb 55%,#eceff4 100%)!important}
+body.ui2.at-d3 :is(button:not(.rail *):not(.atdot)):active{transform:translateY(1px);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(28,34,48,.07),0 0 0 #aeb5c3,0 1px 2px rgba(28,34,48,.25)!important}
+body.ui2.at-d3 :is(button:not(.rail *):not(.atdot)).primary,body.ui2.at-d3 :is(button.buy,#pbuy){color:#fff!important;border-color:#1f47b0!important;background:radial-gradient(120% 90% at 50% 0%,#5c8bff 0%,#3366e6 55%,#2a5bd7 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.12),0 4px 0 #1d3f99,0 5px 0 #173580,0 8px 12px -2px rgba(42,91,215,.45)!important}
+body.ui2.at-d3 :is(input,select,textarea){border-radius:9px!important;box-shadow:inset 0 2px 3px rgba(28,34,48,.12)!important;border:1px solid #cdd3dd!important;background:#f4f6f9!important}
+body.ui2.at-d3 .rail{background:linear-gradient(180deg,#f9fafc,#eceff4)!important;box-shadow:0 2px 0 #cfd4de,0 4px 0 #bcc3cf,0 12px 20px -10px rgba(28,34,48,.3)}
+body.ui2.at-d3 .rail .vtab.on{background:radial-gradient(120% 90% at 50% 0%,#fff,#eef1f6)!important;border-radius:9px;box-shadow:inset 0 1px 0 #fff,0 3px 0 #b9c0cd,0 5px 8px -2px rgba(28,34,48,.25)}
+body.ui2.at-d3 :is(.vh,.seth,.kword){text-shadow:0 1px 0 #fff,0 2px 0 #c9ced9,0 3px 4px rgba(28,34,48,.18)}
+body.ui2.at-d3 #navline{height:4px!important;border-radius:4px!important;box-shadow:0 2px 0 #1a3c94}
+#k3d{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s cubic-bezier(.95,.05,.795,.035)}
+body.ui2.at-d3 #k3d.on{opacity:1}
+body:not(.at-d3) #k3d{display:none}
+body:not(.at-anim) #kcrit{display:none}
+body.ui2.at-d3 #app{position:relative;z-index:1}
+body.ui2.at-d3 .view:not(#v-trade){background:transparent!important}
+/* ---------- Animated (moving aurora) ---------- */
+body.ui2.at-anim #atfx{display:block;position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.5;contain:strict}
+body.ui2.at-anim #atfx i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;animation:atDrift 26s ease-in-out infinite alternate;will-change:transform}
+body.ui2.at-anim #atfx i:nth-child(1){background:radial-gradient(closest-side,rgba(43,108,255,.55),rgba(43,108,255,0));left:5%;top:0}
+body.ui2.at-anim #atfx i:nth-child(2){background:radial-gradient(closest-side,rgba(17,199,154,.45),rgba(17,199,154,0));left:45%;top:25%;animation-duration:32s;animation-delay:-8s}
+body.ui2.at-anim #atfx i:nth-child(3){background:radial-gradient(closest-side,rgba(255,61,127,.35),rgba(255,61,127,0));left:20%;top:50%;animation-duration:38s;animation-delay:-16s;opacity:.6}
+@keyframes atDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(12vw,-8vh) scale(1.15)}100%{transform:translate(-10vw,10vh) scale(.92)}}
+body.ui2.at-anim :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,.toast,#qmtip,#rhtip,.tip,.ddm,.lblpop,.cspop,.csbox,#review,.botpop,.fbpop,.tplpop){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(14,14,24,.86)!important;border:1px solid rgba(140,160,255,.16)!important}
+body.ui2.at-anim :is(.card,.jw,#st-kpi>div):hover{border-color:rgba(124,196,255,.5)!important;box-shadow:0 0 0 1px rgba(124,196,255,.25),0 10px 40px -10px rgba(124,196,255,.35)!important;transition:box-shadow .35s,border-color .35s}
+body.ui2.at-anim :is(.vh,.seth,.kword){background:linear-gradient(90deg,#7cc4ff,#5af0b0,#ff8ab0,#7cc4ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:atSheen 8s linear infinite}
+body.ui2.at-anim :is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)).primary{background:linear-gradient(90deg,#3d7bff,#11c79a,#3d7bff)!important;background-size:200% 100%!important;animation:atSheen 6s linear infinite;color:#fff!important;border:0!important}
+body.ui2.at-anim #navline{background:linear-gradient(90deg,#7cc4ff,#5af0b0,#ff8ab0)!important;background-size:200% 100%!important;animation:atSheen 4s linear infinite}
+body.ui2.at-anim .rail{background:rgba(7,7,12,.6)!important;backdrop-filter:blur(14px)}
+@keyframes atSheen{to{background-position:300% 0}}
+
+/* ---------- rainbow: just colors, plus a tinted nav line ---------- */
+body.ui2.at-rainbow #navline{background:var(--ink)!important}
+
+@media (prefers-reduced-motion: reduce){ body.ui2.apptheme #atfx i, body.ui2.apptheme :is(.vh,.seth,.kword,:is(button:not(.rail *):not(.s2side *):not(.setnav *):not(.atdot):not(.atc)).primary,#navline){animation:none!important} }
+/* numbers + titles follow each style's type */
+body.ui2.at-blocky,body.ui2.at-pixel,body.ui2.at-bit8{--serif:"Pixelify Sans",system-ui,sans-serif}
+body.ui2.at-terminal{--serif:"VT323",ui-monospace,monospace}
+/* KING_LUXREAD (King, Nov 28: luxury font unreadable and tiny): Cormorant only on big headings; numbers + text keep the readable fonts */
+body.ui2.at-aero{--serif:"Nunito","Segoe UI",sans-serif}
+body.ui2.at-d3,body.ui2.at-anim{--serif:"Inter",system-ui,sans-serif}
+body.ui2.at-blocky :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,.toast,#qmtip,#rhtip,.tip,.ddm,.lblpop,.cspop,.csbox,#review,.botpop,.fbpop,.tplpop) :is(h3,h4,header b,.atlbl){color:#2a2a2a!important}
+body.ui2.at-blocky :is(#s-themes,#setupw .at-host) .atc{background:#8b8b8b;color:#fff;border-radius:0}
+body.ui2.at-d3 #app,body.ui2.at-d3 .main{background:transparent!important}
+/* ---------- Animated: the site is alive (KING_ALIVE) ---------- */
+@keyframes atIdle{0%,100%{transform:translate3d(0,0,0) rotate(0)}25%{transform:translate3d(0,-1.5px,0) rotate(-.08deg)}75%{transform:translate3d(0,1px,0) rotate(.08deg)}}
+@keyframes atBreath{0%,100%{box-shadow:0 0 0 0 rgba(124,196,255,0)}50%{box-shadow:0 0 22px -6px rgba(124,196,255,.35)}}
+body.ui2.at-anim :is(.card,.jw,#st-kpi>div,.setc,.acard){animation:atIdle 7s ease-in-out infinite}
+body.ui2.at-anim :is(.card,.jw,#st-kpi>div,.setc,.acard):nth-child(3n+1){animation-duration:8.3s;animation-delay:-2s}
+body.ui2.at-anim :is(.card,.jw,#st-kpi>div,.setc,.acard):nth-child(3n+2){animation-duration:6.1s;animation-delay:-4s}
+body.ui2.at-anim .rail .vtab svg,body.ui2.at-anim .rail .ri svg{animation:atIdle 5s ease-in-out infinite}
+body.ui2.at-anim .rlogo .kmark{animation:atBreath 4s ease-in-out infinite}
+body.ui2.at-anim button.primary{animation:atSheen 6s linear infinite,atBreath 3.2s ease-in-out infinite}
+
+@keyframes atEnter{from{opacity:0;transform:perspective(1200px) rotateX(8deg) translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+#critters{position:fixed;inset:0;pointer-events:none;z-index:2147480000;overflow:hidden}
+#critters .cr{position:absolute;left:0;top:0;width:26px;height:26px;will-change:transform}
+#critters .cr svg{display:block;width:100%;height:100%;overflow:visible}
+#critters .cr .lg{transform-origin:50% 0;animation:crLeg .32s ease-in-out infinite alternate}#critters .cr .lg2{animation-delay:-.16s}
+#critters .cr.stop .lg{animation:none}
+#critters .cr .ey{animation:crBlink 4s steps(1) infinite}
+@keyframes crLeg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes crBlink{0%,92%{transform:scaleY(1)}94%{transform:scaleY(.1)}96%,100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){ body.ui2.at-anim *{animation:none!important} #critters{display:none} }
+
+body.ui2.at-anim #app{position:relative;z-index:1;background:transparent!important}body.ui2.at-anim .view:not(#v-trade){background:transparent!important}
+/* KING_CONTRAST (Nov 22, King): dark text on light surfaces and light on dark, in every theme */
+body.ui2.at-blocky :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,.toast,#qmtip,#rhtip,.tip,.ddm,.lblpop,.cspop,.csbox,#review,.botpop,.fbpop,.tplpop,.tbar){--txt:#1c1c1c;--mut:#3a3a3a;--mut2:#3a3a3a;--up:#1f6b0c;--dn:#9c1c14;--blue:#1d3f9c;--ink:#1c1c1c;--line:rgba(0,0,0,.25);--edge:rgba(0,0,0,.35);color:#1c1c1c!important}
+body.ui2.at-blocky :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,#review,.csbox,.tbar) :is(th,td,small,b,i,p,div,span,label,h3,h4,h5,em):not(.pos-up):not(.pos-dn):not(.kdv){color:inherit}
+body.ui2.at-blocky :is(.card,.glass,.setc,.jw,.dlg,.menu,#st-kpi>div,#ctx,#review,.csbox,.tbar) button:not(.primary){color:#fff!important}
+body.ui2.at-blocky header.top :is(#skipny,#skipasia){color:#fff!important}
+body.ui2.at-bit8 .rail :is(button,.ri){color:#fcfcfc!important}
+body.ui2.at-luxury :is(button.primary,.kmark){color:#0b0a08!important}
+body.ui2.at-aero .status{color:#0c5a2a!important}
+:is(#s-themes,#setupw .at-host) .atmode{display:flex;align-items:center;gap:12px;margin-top:12px}
+:is(#s-themes,#setupw .at-host) .atmode .seg{display:inline-flex;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
+:is(#s-themes,#setupw .at-host) .atmode .seg button{padding:7px 14px;border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:12.5px;border-radius:0}
+:is(#s-themes,#setupw .at-host) .atmode .seg button.on{background:var(--ink);color:var(--inktxt)}
+/* KING_CONTRAST2: notifications + pop-ups readable in every theme */
+html body.ui2 #toast#toast#toast.toast{background:var(--ink)!important;background-image:none!important;color:var(--inktxt)!important;border-color:transparent!important;text-shadow:none!important}
+html body.ui2 #toast#toast.toast *{color:inherit!important}
+body.ui2 .mfe{color:var(--mut)!important}body.ui2 .mfe span:first-child{color:var(--up)!important}body.ui2 .mfe span:nth-child(2){color:var(--dn)!important}
+body.ui2.at-blocky header.top .status{color:#b9f08a!important}body.ui2.at-blocky kbd{color:#1c1c1c!important}
+body.ui2.at-d3 :is(button.buy,#pbuy){color:#fff!important;text-shadow:0 1px 1px rgba(0,0,40,.5)}
+body.ui2.at-d3 :is(button.sell,#psell){color:#fff!important;border-color:#8f1f2a!important;background:radial-gradient(120% 90% at 50% 0%,#f0616d,#d6404e 55%,#c22f3e)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 #8f1f2a,0 8px 12px -2px rgba(214,64,78,.45)!important}
+body.ui2 :is(#ctx,.menu,.ddm) :is(.mi,.mh){color:var(--txt)}body.ui2 :is(#ctx,.menu,.ddm) .mh{color:var(--mut)}
+body.ui2 :is(.dlg,.askbox,#qmtip,#rhtip,.tip,.lblpop,.cspop,.csbox){color:var(--txt)}
+
+/* KING_LUXREAD: nothing in Luxury below 13px, a touch more contrast on secondary text */
+body.ui2.at-luxury{--mut:#b9ad92!important}
+body.ui2.at-luxury :is(.muted,small,.small,label,.tiny){color:#b9ad92}
+body.ui2.at-luxury .tiny{font-size:max(12.5px,1em)}
